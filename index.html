@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Aisyah — Belanja Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #f43f5e;
+  --rose-soft: #fb7185;
+  --rose-pale: #fecdd3;
+  --rose-blush: #fff1f2;
+  --pink: #ec4899;
+  --pink-light: #fbcfe8;
+  --cream: #fdf8f5;
+  --warm: #fff7ed;
+  --brown: #78350f;
+  --text: #1c1917;
+  --text-mid: #57534e;
+  --text-light: #a8a29e;
+  --border: #f0e8e5;
+  --white: #ffffff;
+  --gold: #d97706;
+  --green: #059669;
+  --shadow: 0 4px 24px rgba(244,63,94,0.08);
+  --shadow-lg: 0 12px 48px rgba(244,63,94,0.14);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--rose-blush); }
+::-webkit-scrollbar-thumb { background: var(--rose-pale); border-radius: 3px; }
+
+/* ===== ANNOUNCEMENT BAR ===== */
+.announcement {
+  background: linear-gradient(90deg, var(--rose), var(--pink));
+  color: var(--white);
+  text-align: center;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo .logo-mark {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(244,63,94,0.3);
+}
+.nav-logo h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+.nav-logo span {
+  display: block;
+  font-size: 10px; font-weight: 400;
+  color: var(--text-light);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-top: -4px;
+}
+
+.nav-actions {
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-search {
+  display: flex; align-items: center;
+  background: var(--rose-blush);
+  border: 1px solid var(--rose-pale);
+  border-radius: 24px;
+  padding: 7px 14px;
+  gap: 8px;
+}
+.nav-search input {
+  border: none; background: transparent;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px; color: var(--text);
+  outline: none; width: 180px;
+}
+.nav-search input::placeholder { color: var(--text-light); }
+.nav-search .s-icon { color: var(--rose-soft); font-size: 15px; }
+
+.cart-btn {
+  position: relative;
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  border: none; border-radius: 24px;
+  padding: 9px 18px;
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(244,63,94,0.3);
+}
+.cart-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(244,63,94,0.4); }
+.cart-badge {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--brown);
+  color: var(--white);
+  font-size: 10px; font-weight: 700;
+  min-width: 18px; height: 18px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 4px;
+  display: none;
+}
+.cart-badge.show { display: flex; }
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(135deg, var(--rose-blush) 0%, var(--warm) 50%, var(--pink-light) 100%);
+  padding: 64px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '🌸';
+  position: absolute; top: 20px; left: 10%;
+  font-size: 60px; opacity: 0.15;
+  animation: float 4s ease-in-out infinite;
+}
+.hero::after {
+  content: '🌺';
+  position: absolute; bottom: 20px; right: 10%;
+  font-size: 50px; opacity: 0.15;
+  animation: float 5s ease-in-out infinite reverse;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--rose-pale);
+  color: var(--rose);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 16px;
+}
+.hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.hero h2 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 15px; color: var(--text-mid);
+  max-width: 480px; margin: 0 auto 28px;
+  line-height: 1.7;
+}
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  color: var(--white);
+  border: none; border-radius: 30px;
+  padding: 13px 28px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  box-shadow: 0 6px 20px rgba(244,63,94,0.35);
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(244,63,94,0.45); }
+.btn-outline {
+  background: var(--white);
+  color: var(--rose);
+  border: 1.5px solid var(--rose-pale);
+  border-radius: 30px;
+  padding: 13px 28px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { border-color: var(--rose); background: var(--rose-blush); }
+
+/* ===== STATS ===== */
+.stats {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stats-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 20px 24px;
+  display: flex; justify-content: center;
+  gap: 48px; flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-item .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--rose);
+}
+.stat-item .lbl { font-size: 12px; color: var(--text-light); letter-spacing: 1px; text-transform: uppercase; }
+
+/* ===== MAIN CONTENT ===== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== FILTER BAR ===== */
+.filter-section { padding: 36px 0 20px; }
+.filter-section h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--text); margin-bottom: 16px;
+}
+.cat-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.cat-tab {
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-mid);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+}
+.cat-tab:hover { border-color: var(--rose-pale); color: var(--rose); }
+.cat-tab.active {
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  border-color: transparent;
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(244,63,94,0.3);
+}
+
+/* ===== PRODUCT GRID ===== */
+.products-section { padding-bottom: 60px; }
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--rose-pale);
+}
+
+.product-img {
+  background: linear-gradient(135deg, var(--rose-blush), var(--pink-light));
+  height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px;
+  position: relative;
+  transition: all 0.3s;
+}
+.product-card:hover .product-img { background: linear-gradient(135deg, var(--pink-light), var(--rose-pale)); }
+
+.badge-new {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--rose);
+  color: var(--white);
+  font-size: 9px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.badge-hot {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 9px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px;
+}
+.wishlist-btn {
+  position: absolute; top: 10px; right: 10px;
+  width: 30px; height: 30px;
+  background: var(--white);
+  border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: all 0.2s;
+}
+.wishlist-btn:hover { transform: scale(1.15); }
+.wishlist-btn.liked { background: var(--rose-blush); }
+
+.product-info { padding: 14px; }
+.product-category {
+  font-size: 10px; font-weight: 600;
+  color: var(--rose-soft);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.product-name {
+  font-size: 14px; font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.product-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.product-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--rose);
+}
+.add-btn {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  border: none; border-radius: 10px;
+  color: var(--white);
+  font-size: 18px; font-weight: 300;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 3px 10px rgba(244,63,94,0.3);
+}
+.add-btn:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(244,63,94,0.4); }
+.add-btn:active { transform: scale(0.95); }
+
+/* ===== CART SIDEBAR ===== */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(3px);
+  z-index: 400;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+
+.cart-sidebar {
+  position: fixed; top: 0; right: -420px;
+  width: 400px; height: 100vh;
+  background: var(--white);
+  z-index: 500;
+  display: flex; flex-direction: column;
+  transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.12);
+}
+.cart-sidebar.open { right: 0; }
+
+.cart-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(135deg, var(--rose-blush), var(--warm));
+}
+.cart-head h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+.close-cart {
+  width: 36px; height: 36px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: pointer;
+  transition: all 0.2s; color: var(--text-mid);
+}
+.close-cart:hover { background: var(--rose-blush); color: var(--rose); }
+
+.cart-body { flex: 1; overflow-y: auto; padding: 16px; }
+.cart-empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 100%; gap: 12px; color: var(--text-light);
+}
+.cart-empty .e-icon { font-size: 56px; }
+.cart-empty p { font-size: 14px; }
+.cart-empty small { font-size: 12px; opacity: 0.7; }
+
+.cart-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px;
+  background: var(--rose-blush);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  animation: slideIn 0.2s ease;
+}
+@keyframes slideIn {
+  from { opacity:0; transform: translateX(20px); }
+  to { opacity:1; transform: translateX(0); }
+}
+.ci-emoji { font-size: 30px; }
+.ci-info { flex: 1; min-width: 0; }
+.ci-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.ci-price { font-size: 12px; color: var(--rose); font-weight: 600; margin-top: 2px; }
+.ci-qty {
+  display: flex; align-items: center; gap: 6px;
+}
+.qb {
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--rose-pale);
+  background: var(--white);
+  color: var(--rose);
+  font-size: 14px; font-weight: 700;
+  cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.qb:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+.qn { font-size: 14px; font-weight: 700; color: var(--text); min-width: 20px; text-align: center; }
+
+.cart-foot {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--cream);
+}
+.summary { margin-bottom: 14px; }
+.sum-row {
+  display: flex; justify-content: space-between;
+  padding: 4px 0; font-size: 13px;
+}
+.sum-row .sl { color: var(--text-mid); }
+.sum-row .sv { color: var(--text); font-weight: 500; }
+.sum-row.total-row {
+  border-top: 1px dashed var(--rose-pale);
+  margin-top: 8px; padding-top: 10px;
+}
+.sum-row.total-row .sl {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 700; color: var(--text);
+}
+.sum-row.total-row .sv {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700; color: var(--rose);
+}
+.checkout-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  border: none; border-radius: 14px;
+  padding: 14px;
+  color: var(--white);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  box-shadow: 0 6px 20px rgba(244,63,94,0.35);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.checkout-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(244,63,94,0.45); }
+.checkout-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ===== DETAIL MODAL ===== */
+.detail-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  z-index: 600;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.detail-overlay.show { opacity: 1; pointer-events: all; }
+.detail-modal {
+  background: var(--white);
+  border-radius: 24px;
+  width: 100%; max-width: 480px;
+  overflow: hidden;
+  transform: scale(0.9);
+  transition: transform 0.3s;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+}
+.detail-overlay.show .detail-modal { transform: scale(1); }
+.detail-img {
+  background: linear-gradient(135deg, var(--rose-blush), var(--pink-light));
+  height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px;
+  position: relative;
+}
+.detail-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  background: var(--white);
+  border: none; border-radius: 50%;
+  font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  color: var(--text-mid);
+}
+.detail-body { padding: 24px; }
+.detail-cat {
+  font-size: 10px; font-weight: 600;
+  color: var(--rose-soft); letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.detail-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 700;
+  color: var(--text); margin-bottom: 6px;
+}
+.detail-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--rose); margin-bottom: 12px;
+}
+.detail-desc {
+  font-size: 13px; color: var(--text-mid);
+  line-height: 1.7; margin-bottom: 16px;
+}
+.detail-stock {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #dcfce7; color: #16a34a;
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 6px; margin-bottom: 16px;
+}
+.detail-actions { display: flex; gap: 10px; }
+.detail-add {
+  flex: 1;
+  background: linear-gradient(135deg, var(--rose), var(--pink));
+  border: none; border-radius: 12px;
+  padding: 13px; color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(244,63,94,0.3);
+}
+.detail-add:hover { box-shadow: 0 8px 24px rgba(244,63,94,0.4); }
+.detail-wa {
+  background: #25d366;
+  border: none; border-radius: 12px;
+  padding: 13px 16px; color: var(--white);
+  font-size: 18px; cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+}
+.detail-wa:hover { box-shadow: 0 8px 24px rgba(37,211,102,0.45); }
+
+/* ===== CHECKOUT MODAL ===== */
+.checkout-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  z-index: 700;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.checkout-overlay.show { opacity: 1; pointer-events: all; }
+.checkout-modal {
+  background: var(--white);
+  border-radius: 24px;
+  width: 100%; max-width: 460px;
+  padding: 28px;
+  transform: scale(0.9);
+  transition: transform 0.3s;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+  max-height: 90vh; overflow-y: auto;
+}
+.checkout-overlay.show .checkout-modal { transform: scale(1); }
+.checkout-modal h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 700;
+  color: var(--text); margin-bottom: 4px;
+}
+.checkout-modal .subtitle {
+  font-size: 13px; color: var(--text-light); margin-bottom: 20px;
+}
+.form-group { margin-bottom: 14px; }
+.form-group label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--text-mid); letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px; color: var(--text);
+  background: var(--cream);
+  outline: none; transition: all 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--rose-soft);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(251,113,133,0.1);
+}
+.form-group textarea { resize: none; height: 80px; }
+.order-summary {
+  background: var(--rose-blush);
+  border-radius: 12px;
+  padding: 14px; margin: 16px 0;
+}
+.order-summary h4 {
+  font-size: 12px; font-weight: 600;
+  color: var(--rose); letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.os-item {
+  display: flex; justify-content: space-between;
+  font-size: 12px; padding: 3px 0; color: var(--text-mid);
+}
+.os-total {
+  display: flex; justify-content: space-between;
+  border-top: 1px solid var(--rose-pale);
+  margin-top: 8px; padding-top: 8px;
+}
+.os-total span:first-child { font-weight: 600; color: var(--text); font-size: 13px; }
+.os-total span:last-child {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 700; color: var(--rose);
+}
+.form-actions { display: flex; gap: 10px; margin-top: 16px; }
+.cancel-btn {
+  flex: 0;
+  padding: 13px 20px;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-mid); cursor: pointer;
+  transition: all 0.2s;
+}
+.cancel-btn:hover { border-color: var(--rose-pale); color: var(--rose); }
+.wa-order-btn {
+  flex: 1;
+  background: #25d366;
+  border: none; border-radius: 12px;
+  padding: 13px;
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+}
+.wa-order-btn:hover { box-shadow: 0 8px 24px rgba(37,211,102,0.45); transform: translateY(-1px); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 13px; font-weight: 500;
+  z-index: 9999; pointer-events: none;
+  transition: transform 0.3s;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 32px 24px;
+}
+footer h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--white); margin-bottom: 6px;
+}
+footer p { font-size: 13px; margin-bottom: 4px; }
+footer a { color: var(--rose-pale); text-decoration: none; }
+
+/* ===== PAYMENT METHODS ===== */
+.pay-methods { display: flex; flex-direction: column; gap: 8px; }
+.pay-method {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--cream);
+}
+.pay-method:hover { border-color: var(--rose-pale); background: var(--rose-blush); }
+.pay-method.active {
+  border-color: var(--rose);
+  background: var(--rose-blush);
+}
+.pm-icon { font-size: 22px; }
+.pm-info { flex: 1; }
+.pm-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.pm-desc { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+.pm-check {
+  width: 22px; height: 22px;
+  background: var(--rose);
+  color: var(--white);
+  border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+.pay-method.active .pm-check { display: flex; }
+
+.rekening-info {
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 4px;
+}
+.rek-header {
+  font-size: 12px; font-weight: 700;
+  color: var(--gold); margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.rek-row {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 5px 0;
+  border-bottom: 1px dashed #fde68a;
+  font-size: 13px;
+}
+.rek-row:last-of-type { border-bottom: none; }
+.rek-row .rl { color: var(--text-mid); }
+.rek-row .rv { font-weight: 700; color: var(--text); }
+.rek-note {
+  margin-top: 10px;
+  font-size: 11px; color: #92400e;
+  background: #fef3c7; border-radius: 6px;
+  padding: 6px 10px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  .nav-search { display: none; }
+  .hero { padding: 40px 16px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cart-sidebar { width: 100%; right: -100%; }
+  .stats-inner { gap: 24px; }
+  .container { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">🌸 Gratis Ongkir untuk pembelian di atas Rp 100.000 • Pesan via WhatsApp sekarang! 🌸</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="logo-mark">🌸</div>
+      <div>
+        <h1>Toko Aisyah</h1>
+        <span>Belanja Online</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <span class="s-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari produk...">
+      </div>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Keranjang
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">✨ Toko Terpercaya</div>
+  <h2>Belanja <em>Mudah</em><br>& Terpercaya</h2>
+  <p>Sabun, sembako, dan kebutuhan sehari-hari berkualitas. Harga terjangkau, pesan langsung via WhatsApp!</p>
+  <div class="hero-btns">
+    <a href="#produk" class="btn-primary">🛍️ Belanja Sekarang</a>
+    <a href="https://wa.me/6281213539770" target="_blank" class="btn-outline">💬 Chat WhatsApp</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="num">50+</div><div class="lbl">Produk</div></div>
+    <div class="stat-item"><div class="num">500+</div><div class="lbl">Pelanggan</div></div>
+    <div class="stat-item"><div class="num">4.9★</div><div class="lbl">Rating</div></div>
+    <div class="stat-item"><div class="num">100%</div><div class="lbl">Terpercaya</div></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container" id="produk">
+  <div class="filter-section">
+    <h3>Semua Produk</h3>
+    <div class="cat-tabs" id="catTabs"></div>
+  </div>
+  <div class="products-section">
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h4>🌸 Toko Aisyah</h4>
+  <p>Belanja kebutuhan sehari-hari dengan mudah & terpercaya</p>
+  <p>📱 <a href="https://wa.me/6285215937006">+62 852-1593-70066</a></p>
+  <p style="margin-top:12px;font-size:11px;opacity:0.5">© 2026 Toko Aisyah. All rights reserved.</p>
+</footer>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>🛒 Keranjang <span id="cartCountHead" style="font-size:14px;color:var(--rose-soft);font-family:'Jost',sans-serif;font-weight:400"></span></h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <div class="e-icon">🛍️</div>
+      <p>Keranjang kosong</p>
+      <small>Tambahkan produk dulu ya!</small>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="summary">
+      <div class="sum-row"><span class="sl">Subtotal</span><span class="sv" id="subtotal">Rp 0</span></div>
+      <div class="sum-row"><span class="sl">Ongkir</span><span class="sv" style="color:var(--green)">Gratis*</span></div>
+      <div class="sum-row total-row"><span class="sl">Total</span><span class="sv" id="totalPrice">Rp 0</span></div>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>
+      💬 Pesan via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-modal">
+    <div class="detail-img" id="detailImg">
+      <button class="detail-close" onclick="closeDetail()">✕</button>
+      <span id="detailEmoji"></span>
+    </div>
+    <div class="detail-body">
+      <div class="detail-cat" id="detailCat"></div>
+      <div class="detail-name" id="detailName"></div>
+      <div class="detail-price" id="detailPrice"></div>
+      <div class="detail-stock">✓ Stok Tersedia</div>
+      <div class="detail-desc" id="detailDesc"></div>
+      <div class="detail-actions">
+        <button class="detail-add" id="detailAddBtn">🛒 Tambah ke Keranjang</button>
+        <button class="detail-wa" onclick="waProduct()" title="Chat WhatsApp">💬</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-modal">
+    <h3>Form Pemesanan</h3>
+    <p class="subtitle">Isi data lengkap, pesanan langsung dikirim via WhatsApp 🌸</p>
+
+    <div class="form-group">
+      <label>NAMA LENGKAP</label>
+      <input type="text" id="fNama" placeholder="Contoh: Siti Rahma">
+    </div>
+    <div class="form-group">
+      <label>NOMOR WHATSAPP</label>
+      <input type="tel" id="fWa" placeholder="Contoh: 08123456789">
+    </div>
+    <div class="form-group">
+      <label>ALAMAT PENGIRIMAN</label>
+      <textarea id="fAlamat" placeholder="Masukkan alamat lengkap (RT/RW, Kelurahan, Kecamatan, Kota)..."></textarea>
+    </div>
+
+    <!-- METODE PEMBAYARAN -->
+    <div class="form-group">
+      <label>METODE PEMBAYARAN</label>
+      <div class="pay-methods" id="payMethods">
+        <div class="pay-method active" onclick="selectPayment(this, 'cod')">
+          <span class="pm-icon">🛵</span>
+          <div class="pm-info">
+            <div class="pm-name">COD</div>
+            <div class="pm-desc">Bayar saat barang tiba</div>
+          </div>
+          <span class="pm-check">✓</span>
+        </div>
+        <div class="pay-method" onclick="selectPayment(this, 'bri')">
+          <span class="pm-icon">🏦</span>
+          <div class="pm-info">
+            <div class="pm-name">Transfer BRI</div>
+            <div class="pm-desc">1234-5678-9012-345 a.n Nur Siti Aisyah</div>
+          </div>
+          <span class="pm-check">✓</span>
+        </div>
+        <div class="pay-method" onclick="selectPayment(this, 'bca')">
+          <span class="pm-icon">🏦</span>
+          <div class="pm-info">
+            <div class="pm-name">Transfer BCA</div>
+            <div class="pm-desc">1234567890 a.n Nur Siti Aisyah</div>
+          </div>
+          <span class="pm-check">✓</span>
+        </div>
+        <div class="pay-method" onclick="selectPayment(this, 'dana')">
+          <span class="pm-icon">💙</span>
+          <div class="pm-info">
+            <div class="pm-name">Dana / GoPay / OVO</div>
+            <div class="pm-desc">0852-1593-70066 a.n Nur Siti Aisyah</div>
+          </div>
+          <span class="pm-check">✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO REKENING (muncul kalau bukan COD) -->
+    <div class="rekening-info" id="rekeningInfo" style="display:none">
+      <div class="rek-header">📋 Info Rekening Tujuan</div>
+      <div id="rekeningDetail"></div>
+      <div class="rek-note">⚠️ Setelah transfer, kirim bukti pembayaran ke WhatsApp kami ya kak!</div>
+    </div>
+
+    <!-- RINGKASAN -->
+    <div class="order-summary">
+      <h4>Ringkasan Pesanan</h4>
+      <div id="osSummary"></div>
+      <div class="os-total">
+        <span>Total Pembayaran</span>
+        <span id="osTotal">Rp 0</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="cancel-btn" onclick="closeCheckout()">Batal</button>
+      <button class="wa-order-btn" onclick="sendWA()">
+        <span>📲</span> Pesan via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const WA_NUMBER = "6285215937006";
+
+const products = [
+  { id:1,  name:"Sabun Lifebuoy", emoji:"🧼", price:4500,  category:"Sabun", badge:"hot" },
+  { id:2,  name:"Sabun Lux Rose", emoji:"🌹", price:5000,  category:"Sabun" },
+  { id:3,  name:"Sabun Dettol", emoji:"🧼", price:6500,  category:"Sabun" },
+  { id:4,  name:"Sabun Dove", emoji:"🕊️", price:7500,  category:"Sabun" },
+  { id:5,  name:"Sabun Biore", emoji:"💜", price:8000,  category:"Sabun" },
+  { id:6,  name:"Sabun Cair Mama", emoji:"🫧", price:12000, category:"Sabun" },
+  { id:7,  name:"Sabun Cuci Sunlight", emoji:"🍋", price:9000,  category:"Sabun", badge:"hot" },
+  { id:8,  name:"Sabun Attack", emoji:"👕", price:11000, category:"Sabun" },
+  { id:9,  name:"Sabun Rinso 1kg", emoji:"🫧", price:18000, category:"Sabun" },
+  { id:10, name:"Sabun So Klin", emoji:"🧹", price:15000, category:"Sabun" },
+  { id:11, name:"Sabun Mandi Gatsby", emoji:"💪", price:6000,  category:"Sabun" },
+  { id:12, name:"Sabun Johnson Baby", emoji:"👶", price:9500,  category:"Sabun", badge:"new" },
+  { id:13, name:"Sabun Citra", emoji:"🌸", price:5500,  category:"Sabun" },
+  { id:14, name:"Sabun GIV", emoji:"🌺", price:4000,  category:"Sabun" },
+  { id:15, name:"Sabun Nuvo", emoji:"🛡️", price:5000,  category:"Sabun" },
+  { id:16, name:"Sabun Cuci Piring Ale", emoji:"🍽️", price:7000,  category:"Sabun" },
+  { id:17, name:"Shampoo Pantene", emoji:"💆", price:22000, category:"Sabun", badge:"new" },
+  { id:18, name:"Shampoo Sunsilk", emoji:"💇", price:18000, category:"Sabun" },
+  { id:19, name:"Shampoo Head&S", emoji:"🌊", price:25000, category:"Sabun" },
+  { id:20, name:"Sabun Wipol", emoji:"🏠", price:8000,  category:"Sabun" },
+  { id:21, name:"Beras Premium 5kg", emoji:"🍚", price:75000, category:"Beras", badge:"hot" },
+  { id:22, name:"Beras Pandan 5kg", emoji:"🌿", price:70000, category:"Beras" },
+  { id:23, name:"Beras IR42 5kg", emoji:"🍚", price:65000, category:"Beras" },
+  { id:24, name:"Tepung Terigu 1kg", emoji:"🌾", price:12000, category:"Sembako" },
+  { id:25, name:"Tepung Beras 500g", emoji:"🌾", price:9000,  category:"Sembako" },
+  { id:26, name:"Minyak Goreng 1L", emoji:"🫙", price:18000, category:"Sembako", badge:"hot" },
+  { id:27, name:"Minyak Goreng 2L", emoji:"🫙", price:34000, category:"Sembako" },
+  { id:28, name:"Gula Pasir 1kg", emoji:"🍬", price:15000, category:"Sembako" },
+  { id:29, name:"Gula Merah 500g", emoji:"🟤", price:12000, category:"Sembako" },
+  { id:30, name:"Minyak Zaitun", emoji:"🫒", price:45000, category:"Sembako", badge:"new" },
+  { id:31, name:"Telur Ayam 1kg", emoji:"🥚", price:28000, category:"Sembako", badge:"hot" },
+  { id:32, name:"Susu Indomilk 1L", emoji:"🥛", price:18000, category:"Sembako" },
+  { id:33, name:"Susu Beruang 185ml", emoji:"🐻", price:9500,  category:"Sembako" },
+  { id:34, name:"Susu Kental Manis", emoji:"🥛", price:12000, category:"Sembako" },
+  { id:35, name:"Susu Ultramilk", emoji:"🍼", price:6500,  category:"Sembako" },
+  { id:36, name:"Kecap Bango 600ml", emoji:"🫙", price:22000, category:"Bumbu" },
+  { id:37, name:"Saus Tomat ABC", emoji:"🍅", price:12000, category:"Bumbu" },
+  { id:38, name:"Garam Dapur 250g", emoji:"🧂", price:4000,  category:"Bumbu" },
+  { id:39, name:"Merica Bubuk", emoji:"🌶️", price:8000,  category:"Bumbu" },
+  { id:40, name:"Royco Sapi 115g", emoji:"🍲", price:7500,  category:"Bumbu" },
+  { id:41, name:"Indomie Goreng", emoji:"🍜", price:3500,  category:"Mie", badge:"hot" },
+  { id:42, name:"Indomie Kuah", emoji:"🍜", price:3000,  category:"Mie" },
+  { id:43, name:"Mie Sedaap", emoji:"🍝", price:3500,  category:"Mie" },
+  { id:44, name:"Supermi Goreng", emoji:"🍜", price:3000,  category:"Mie" },
+  { id:45, name:"Kerupuk Udang", emoji:"🦐", price:8000,  category:"Cemilan" },
+  { id:46, name:"Air Aqua 600ml", emoji:"💧", price:4000,  category:"Minuman" },
+  { id:47, name:"Air Aqua Galon", emoji:"🪣", price:22000, category:"Minuman" },
+  { id:48, name:"Teh Kotak", emoji:"🧃", price:5000,  category:"Minuman" },
+  { id:49, name:"Kopi Kapal Api", emoji:"☕", price:11000, category:"Minuman" },
+  { id:50, name:"Milo 3in1", emoji:"🍫", price:8000,  category:"Minuman", badge:"new" },
+];
+
+const descs = {
+  "Sabun": "Produk sabun berkualitas untuk kebersihan sehari-hari. Formula lembut dan wangi tahan lama.",
+  "Beras": "Beras pilihan berkualitas premium, pulen dan harum. Cocok untuk konsumsi keluarga sehari-hari.",
+  "Sembako": "Kebutuhan pokok berkualitas dengan harga terjangkau. Produk terpercaya pilihan ibu rumah tangga.",
+  "Bumbu": "Bumbu dapur pilihan untuk masakan lezat. Aroma kuat dan cita rasa autentik.",
+  "Mie": "Mie instan favorit keluarga. Praktis, lezat, dan mengenyangkan.",
+  "Minuman": "Minuman segar dan menyehatkan untuk menemani aktivitas sehari-hari.",
+  "Cemilan": "Camilan renyah dan lezat untuk menemani waktu santai.",
+};
+
+const cats = ["Semua", "Sabun", "Beras", "Sembako", "Bumbu", "Mie", "Minuman", "Cemilan"];
+let activeCategory = "Semua";
+let cart = [];
+let selectedProduct = null;
+
+// ===== INIT =====
+function init() {
+  renderCats();
+  renderProducts(products);
+
+  document.getElementById('searchInput').addEventListener('input', function() {
+    filterProducts();
+  });
+}
+
+// ===== CATEGORIES =====
+function renderCats() {
+  document.getElementById('catTabs').innerHTML = cats.map(c =>
+    `<button class="cat-tab ${c===activeCategory?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+  ).join('');
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderCats();
+  filterProducts();
+}
+
+function filterProducts() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let list = activeCategory === "Semua" ? products : products.filter(p => p.category === activeCategory);
+  if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
+  renderProducts(list);
+}
+
+// ===== RENDER =====
+function renderProducts(list) {
+  const grid = document.getElementById('productGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-light)">
+      <div style="font-size:48px;margin-bottom:12px">🔍</div>
+      <p style="font-size:15px">Produk tidak ditemukan</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" onclick="openDetail(${p.id})">
+      <div class="product-img">
+        ${p.badge === 'new' ? '<span class="badge-new">New</span>' : ''}
+        ${p.badge === 'hot' ? '<span class="badge-hot">🔥 Hot</span>' : ''}
+        <button class="wishlist-btn" onclick="toggleWish(event, this)">🤍</button>
+        ${p.emoji}
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-bottom">
+          <div class="product-price">${formatRp(p.price)}</div>
+          <button class="add-btn" onclick="addToCart(event, ${p.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== WISHLIST =====
+function toggleWish(e, btn) {
+  e.stopPropagation();
+  btn.classList.toggle('liked');
+  btn.textContent = btn.classList.contains('liked') ? '❤️' : '🤍';
+}
+
+// ===== DETAIL =====
+function openDetail(id) {
+  const p = products.find(x => x.id === id);
+  selectedProduct = p;
+  document.getElementById('detailEmoji').textContent = p.emoji;
+  document.getElementById('detailCat').textContent = p.category;
+  document.getElementById('detailName').textContent = p.name;
+  document.getElementById('detailPrice').textContent = formatRp(p.price);
+  document.getElementById('detailDesc').textContent = descs[p.category] || "Produk berkualitas dari Toko Aisyah.";
+  document.getElementById('detailAddBtn').onclick = () => { addCartDirect(p.id); closeDetail(); };
+  document.getElementById('detailOverlay').classList.add('show');
+}
+function closeDetail() { document.getElementById('detailOverlay').classList.remove('show'); }
+
+function waProduct() {
+  if (!selectedProduct) return;
+  const msg = `Halo Kak Aisyah! 🌸\nSaya mau tanya stok dan harga:\n*${selectedProduct.name}*\nHarga: ${formatRp(selectedProduct.price)}\n\nApakah masih tersedia? Terima kasih! 🙏`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ===== CART =====
+function addToCart(e, id) {
+  e.stopPropagation();
+  addCartDirect(id);
+}
+
+function addCartDirect(id) {
+  const p = products.find(x => x.id === id);
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCart();
+  showToast(`${p.emoji} ${p.name} ditambahkan!`);
+}
+
+function changeQty(id, d) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += d;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCart();
+}
+
+function updateCart() {
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+
+  // Badge
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = count;
+  count > 0 ? badge.classList.add('show') : badge.classList.remove('show');
+
+  // Head count
+  document.getElementById('cartCountHead').textContent = count > 0 ? `(${count} item)` : '';
+
+  // Totals
+  document.getElementById('subtotal').textContent = formatRp(total);
+  document.getElementById('totalPrice').textContent = formatRp(total);
+  document.getElementById('checkoutBtn').disabled = cart.length === 0;
+
+  // Cart body
+  const body = document.getElementById('cartBody');
+  if (!cart.length) {
+    body.innerHTML = `<div class="cart-empty">
+      <div class="e-icon">🛍️</div>
+      <p>Keranjang kosong</p>
+      <small>Tambahkan produk dulu ya!</small>
+    </div>`;
+    return;
+  }
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="ci-emoji">${item.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">${formatRp(item.price)} × ${item.qty} = ${formatRp(item.price * item.qty)}</div>
+      </div>
+      <div class="ci-qty">
+        <button class="qb" onclick="changeQty(${item.id}, -1)">−</button>
+        <span class="qn">${item.qty}</span>
+        <button class="qb" onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== CART OPEN/CLOSE =====
+function openCart() {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ===== CHECKOUT =====
+function openCheckout() {
+  closeCart();
+  // Populate order summary
+  const rows = cart.map(i =>
+    `<div class="os-item"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>${formatRp(i.price * i.qty)}</span></div>`
+  ).join('');
+  document.getElementById('osSummary').innerHTML = rows;
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('osTotal').textContent = formatRp(total);
+  document.getElementById('checkoutOverlay').classList.add('show');
+}
+function closeCheckout() {
+  document.getElementById('checkoutOverlay').classList.remove('show');
+}
+
+// ===== PAYMENT METHOD =====
+let selectedPayment = 'cod';
+const rekeningData = {
+  bri:  { bank:'Bank BRI',  norek:'1234-5678-9012-345', nama:'Nur Siti Aisyah' },
+  bca:  { bank:'Bank BCA',  norek:'1234567890',          nama:'Nur Siti Aisyah' },
+  dana: { bank:'Dana/GoPay/OVO', norek:'0852-1593-7006', nama:'Nur Siti Aisyah' },
+};
+
+function selectPayment(el, type) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+  selectedPayment = type;
+  const box = document.getElementById('rekeningInfo');
+  const detail = document.getElementById('rekeningDetail');
+  if (type === 'cod') {
+    box.style.display = 'none';
+  } else {
+    const r = rekeningData[type];
+    detail.innerHTML = `
+      <div class="rek-row"><span class="rl">Bank</span><span class="rv">${r.bank}</span></div>
+      <div class="rek-row"><span class="rl">No. Rekening</span><span class="rv">${r.norek}</span></div>
+      <div class="rek-row"><span class="rl">Atas Nama</span><span class="rv">${r.nama}</span></div>
+    `;
+    box.style.display = 'block';
+  }
+}
+
+function sendWA() {
+  const nama = document.getElementById('fNama').value.trim();
+  const wa = document.getElementById('fWa').value.trim();
+  const alamat = document.getElementById('fAlamat').value.trim();
+
+  if (!nama || !wa || !alamat) {
+    showToast('❌ Lengkapi semua data dulu ya!');
+    return;
+  }
+
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const itemList = cart.map(i => `• ${i.emoji} ${i.name} ×${i.qty} = ${formatRp(i.price * i.qty)}`).join('\n');
+
+  let paymentInfo = '';
+  if (selectedPayment === 'cod') {
+    paymentInfo = '🛵 COD (Bayar saat barang tiba)';
+  } else {
+    const r = rekeningData[selectedPayment];
+    paymentInfo = `🏦 Transfer ${r.bank}\nNo. Rekening: ${r.norek}\nA.n: ${r.nama}\n_(Mohon kirim bukti transfer setelah pembayaran)_`;
+  }
+
+  const msg = `Halo Kak Aisyah! 🌸 Saya mau pesan:
+
+*🛍️ PESANAN BARU*
+👤 Nama: ${nama}
+📱 WA: ${wa}
+📍 Alamat: ${alamat}
+
+*📦 DAFTAR PESANAN:*
+${itemList}
+
+💰 *TOTAL: ${formatRp(total)}*
+
+*💳 PEMBAYARAN:*
+${paymentInfo}
+
+Mohon konfirmasi ketersediaan stok ya kak. Terima kasih! 🙏`;
+
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  closeCheckout();
+  cart = [];
+  updateCart();
+  showToast('✅ Pesanan dikirim ke WhatsApp!');
+}
+
+// ===== UTILS =====
+function formatRp(n) {
+  return 'Rp ' + n.toLocaleString('id-ID');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ===== START =====
+init();
+</script>
+</body>
+</html>
